@@ -3,154 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cozy Mart — Cashier Shift</title>
+  <title>Aling Nena's Sari-Sari Store — Cashier POS</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="game-shell" id="gameShell">
-    <!-- Top HUD -->
-    <header class="hud">
-      <div class="brand">
-        <span class="brand-badge">24/7</span>
-        <h1>SUNNY MART</h1>
+  <div class="game-frame" id="gameFrame">
+    <!-- Top Status Bar -->
+    <header class="top-hud">
+      <div class="hud-left">
+        <span class="hud-badge">SALES: <strong id="salesDisplay">₱0.00</strong></span>
+        <span class="hud-sep">|</span>
+        <span class="hud-badge">SUKIS SERVED: <strong id="servedDisplay">0</strong></span>
       </div>
-      <div class="stats">
-        <div class="stat-pill">Served: <strong id="servedCount">0</strong></div>
-        <div class="stat-pill">Sales: <strong id="totalSales">$0</strong></div>
+      <div class="hud-center">ALING NENA'S SARI-SARI STORE</div>
+      <div class="hud-right">
+        <span class="hud-clock" id="clockDisplay">DAY 1 • 4:15 PM</span>
       </div>
     </header>
 
-    <!-- Storefront & Customer Scene -->
-    <section class="store-scene" aria-label="Storefront">
-      <!-- Background Shelves & Lighting -->
-      <div class="store-wall">
-        <div class="window-frame">
-          <div class="sky-glare"></div>
-        </div>
-        <div class="back-shelf">
-          <div class="shelf-row">
-            <span class="prop-box p-red"></span>
-            <span class="prop-box p-blue"></span>
-            <span class="prop-can p-yellow"></span>
-            <span class="prop-can p-green"></span>
-            <span class="prop-box p-orange"></span>
+    <!-- Main Sari-Sari Storefront Scene -->
+    <section class="store-stage">
+      <!-- Left Hanging Sachets & Jars -->
+      <aside class="left-wall">
+        <div class="sachet-racks">
+          <div class="sachet-col">
+            <div class="sachet pink">SHAMPOO</div>
+            <div class="sachet pink">SHAMPOO</div>
+            <div class="sachet pink">SHAMPOO</div>
           </div>
-          <div class="shelf-plank"></div>
-          <div class="shelf-row">
-            <span class="prop-can p-purple"></span>
-            <span class="prop-box p-teal"></span>
-            <span class="prop-box p-red"></span>
-            <span class="prop-can p-yellow"></span>
+          <div class="sachet-col">
+            <div class="sachet green">CONDITNR</div>
+            <div class="sachet green">CONDITNR</div>
+            <div class="sachet green">CONDITNR</div>
           </div>
-          <div class="shelf-plank"></div>
-        </div>
-      </div>
-
-      <!-- Speech Bubble -->
-      <div class="speech-bubble" id="speechBubble">
-        <span id="speechText">Doorbell chimes...</span>
-      </div>
-
-      <!-- Customer Lane -->
-      <div class="customer-lane">
-        <div class="customer-actor" id="customerActor"></div>
-      </div>
-
-      <!-- Checkout Counter & Conveyor Belt -->
-      <div class="counter-front">
-        <div class="scanner-pad" id="scannerPad">
-          <div class="scanner-glass">
-            <div class="laser-beam" id="laserBeam"></div>
+          <div class="sachet-col">
+            <div class="sachet brown">3-IN-1</div>
+            <div class="sachet brown">3-IN-1</div>
+            <div class="sachet brown">3-IN-1</div>
           </div>
-          <span class="scanner-label">SCANNER</span>
+          <div class="sachet-col">
+            <div class="sachet forest">CHOCO</div>
+            <div class="sachet forest">CHOCO</div>
+            <div class="sachet forest">CHOCO</div>
+          </div>
         </div>
 
-        <!-- Countertop Items Area -->
+        <div class="jar-shelf">
+          <div class="snack-jar">
+            <div class="jar-lid"></div>
+            <div class="jar-body amber">CHICHIRYA</div>
+          </div>
+          <div class="snack-jar">
+            <div class="jar-lid"></div>
+            <div class="jar-body candy">CANDY</div>
+          </div>
+          <div class="snack-jar">
+            <div class="jar-lid"></div>
+            <div class="jar-body biscuit">BISCUIT</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Window Opening, Chicken Wire / Grille, Street & Walking Suki -->
+      <div class="window-opening">
+        <!-- Outside Street Background -->
+        <div class="street-bg">
+          <div class="street-shophouses"></div>
+          <div class="street-pavement"></div>
+        </div>
+
+        <!-- Customer Walking & Standing Lane -->
+        <div class="suki-lane">
+          <div class="suki-actor" id="sukiActor"></div>
+        </div>
+
+        <!-- Speech Bubble -->
+        <div class="speech-box" id="speechBox">
+          <span id="speechText">Pabili po!</span>
+        </div>
+
+        <!-- Sari-Sari Metal Mesh / Grille Overlay -->
+        <div class="wire-grille" aria-hidden="true"></div>
+      </div>
+
+      <!-- Right Wall: Signs, Noodles, Sardines, Crates -->
+      <aside class="right-wall">
+        <div class="top-packs">
+          <div class="pack-card yellow">CANTON</div>
+          <div class="pack-card blue">DETERGENT</div>
+          <div class="pack-card gold">NOODLES</div>
+        </div>
+
+        <div class="signs-row">
+          <div class="wood-sign bawal-utang">BAWAL<br/>UTANG</div>
+          <div class="wood-sign ice-sale">ICE<br/><span>FOR SALE</span></div>
+        </div>
+
+        <div class="canned-rack">
+          <div class="can-row">
+            <span class="can-item red">SARDINES</span>
+            <span class="can-item green">SARDINES</span>
+            <span class="can-item red">BEEF</span>
+          </div>
+          <div class="can-row">
+            <span class="can-item orange">CORNED</span>
+            <span class="can-item orange">CORNED</span>
+            <span class="can-item red">MEAT</span>
+          </div>
+        </div>
+
+        <div class="bottle-crate">
+          <span class="bottle b-red"></span>
+          <span class="bottle b-amber"></span>
+          <span class="bottle b-green"></span>
+          <span class="bottle b-red"></span>
+        </div>
+      </aside>
+
+      <!-- Wooden Countertop + Barcode Scanner + Pop-up Items -->
+      <div class="counter-deck">
+        <div class="counter-scanner" id="counterScanner">
+          <div class="scanner-window">
+            <div class="scanner-laser" id="scannerLaser"></div>
+          </div>
+          <span class="scanner-tag">SCAN</span>
+        </div>
+
         <div class="counter-items" id="counterItems"></div>
 
-        <!-- Grocery Bag on Right -->
-        <div class="grocery-bag" id="groceryBag">
-          <div class="bag-handles"></div>
-          <div class="bag-body">
-            <span>THANK YOU</span>
+        <div class="counter-bag" id="counterBag">
+          <div class="bag-top"></div>
+          <div class="bag-box">SUPOT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Desk: Retro CRT POS Monitor + Cash Drawer + Sukli Tray -->
+    <section class="lower-desk">
+      <!-- Retro POS Terminal -->
+      <div class="crt-pos">
+        <div class="crt-screen">
+          <div class="crt-lines">
+            <div class="crt-row">
+              <span>SUBTOTAL:</span>
+              <strong id="posSubtotal">₱0.00</strong>
+            </div>
+            <div class="crt-row">
+              <span>PAID:</span>
+              <strong id="posPaid">₱0.00</strong>
+            </div>
+            <div class="crt-row sukli-line">
+              <span>SUKLI DUE:</span>
+              <strong id="posSukliDue">₱0.00</strong>
+            </div>
+          </div>
+          <div class="crt-log" id="posLog">Scan items on counter...</div>
+        </div>
+        <div class="crt-keyboard"></div>
+      </div>
+
+      <!-- Wooden Cash Drawer with Philippine Peso Bills & Coins -->
+      <div class="cash-drawer">
+        <div class="peso-racks">
+          <!-- Bills -->
+          <div class="bill-slots">
+            <button class="peso-bill bill-1000" onclick="addPeso(1000, 'bill')" title="Add ₱1000 Bill">
+              <span class="bill-val">1000</span>
+              <span class="bill-label">PESO</span>
+            </button>
+            <button class="peso-bill bill-500" onclick="addPeso(500, 'bill')" title="Add ₱500 Bill">
+              <span class="bill-val">500</span>
+              <span class="bill-label">PESO</span>
+            </button>
+            <button class="peso-bill bill-200" onclick="addPeso(200, 'bill')" title="Add ₱200 Bill">
+              <span class="bill-val">200</span>
+              <span class="bill-label">PESO</span>
+            </button>
+            <button class="peso-bill bill-100" onclick="addPeso(100, 'bill')" title="Add ₱100 Bill">
+              <span class="bill-val">100</span>
+              <span class="bill-label">PESO</span>
+            </button>
+            <button class="peso-bill bill-50" onclick="addPeso(50, 'bill')" title="Add ₱50 Bill">
+              <span class="bill-val">50</span>
+              <span class="bill-label">PESO</span>
+            </button>
+            <button class="peso-bill bill-20" onclick="addPeso(20, 'bill')" title="Add ₱20 Bill">
+              <span class="bill-val">20</span>
+              <span class="bill-label">PESO</span>
+            </button>
+          </div>
+
+          <!-- Coins -->
+          <div class="coin-slots">
+            <button class="peso-coin coin-20" onclick="addPeso(20, 'coin')" title="Add ₱20 Coin">₱20</button>
+            <button class="peso-coin coin-10" onclick="addPeso(10, 'coin')" title="Add ₱10 Coin">₱10</button>
+            <button class="peso-coin coin-5" onclick="addPeso(5, 'coin')" title="Add ₱5 Coin">₱5</button>
+            <button class="peso-coin coin-1" onclick="addPeso(1, 'coin')" title="Add ₱1 Coin">₱1</button>
+          </div>
+        </div>
+
+        <!-- Sukli Tray & Hand Over Controls -->
+        <div class="sukli-panel">
+          <div class="sukli-title">Sukli Tray</div>
+          <div class="sukli-items" id="sukliTray">
+            <span class="sukli-placeholder">Tap bills or coins</span>
+          </div>
+          <div class="sukli-total">Total: <strong id="selectedSukliTotal">₱0.00</strong></div>
+          <div class="sukli-actions">
+            <button class="reset-btn" onclick="resetSukli()">RESET</button>
+            <button class="handover-btn" onclick="handOverSukli()">I-ABOT ANG SUKLI</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- POS Terminal + Physical Cash Drawer -->
-    <section class="workspace">
-      <!-- POS Screen -->
-      <div class="pos-unit">
-        <div class="pos-header">
-          <span class="status-dot" id="posDot"></span>
-          <span>POS TERMINAL v2.1</span>
-        </div>
-        <div class="pos-receipt" id="receiptList">
-          <div class="receipt-empty">Scan items on counter...</div>
-        </div>
-        <div class="pos-totals">
-          <div class="pos-line">
-            <span>SUBTOTAL</span>
-            <strong id="posSubtotal">$0</strong>
-          </div>
-          <div class="pos-line">
-            <span>CUSTOMER PAID</span>
-            <strong id="posPaid">$0</strong>
-          </div>
-          <div class="pos-line highlight-change">
-            <span>CHANGE DUE</span>
-            <strong id="posChangeDue">—</strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cash Drawer with Physical Coins & Bills -->
-      <div class="cash-drawer-unit">
-        <div class="drawer-header">
-          <span>CASH DRAWER</span>
-          <span class="counted-tag">Selected: <strong id="selectedChange">$0</strong></span>
-        </div>
-
-        <!-- Tray of Selected Money Ready to Hand Over -->
-        <div class="handover-tray" id="handoverTray">
-          <span class="tray-hint" id="trayHint">Tap bills & coins below to build change</span>
-        </div>
-
-        <!-- Bills Row -->
-        <div class="money-row bills-row">
-          <button class="bill-btn bill-20" onclick="pickMoney(20, 'bill')" title="Add $20 Bill">
-            <span class="bill-corner">$20</span>
-            <span class="bill-center">$20</span>
-            <span class="bill-sub">TWENTY</span>
-          </button>
-          <button class="bill-btn bill-10" onclick="pickMoney(10, 'bill')" title="Add $10 Bill">
-            <span class="bill-corner">$10</span>
-            <span class="bill-center">$10</span>
-            <span class="bill-sub">TEN</span>
-          </button>
-          <button class="bill-btn bill-5" onclick="pickMoney(5, 'bill')" title="Add $5 Bill">
-            <span class="bill-corner">$5</span>
-            <span class="bill-center">$5</span>
-            <span class="bill-sub">FIVE</span>
-          </button>
-        </div>
-
-        <!-- Coins Row -->
-        <div class="money-row coins-row">
-          <button class="coin-btn coin-2" onclick="pickMoney(2, 'coin')" title="Add $2 Coin">
-            <span>$2</span>
-          </button>
-          <button class="coin-btn coin-1" onclick="pickMoney(1, 'coin')" title="Add $1 Coin">
-            <span>$1</span>
-          </button>
-          <button class="btn-secondary" onclick="clearSelectedMoney()">Reset Tray</button>
-          <button class="btn-primary" id="giveChangeBtn" onclick="submitChange()">Hand Over</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="toast-bar" id="toastBar"></div>
+    <div class="status-banner" id="statusBanner"></div>
   </div>
 
   <script src="script.js"></script>
