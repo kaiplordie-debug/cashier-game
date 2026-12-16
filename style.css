@@ -101,7 +101,7 @@ body {
   }
 }
 
-/* Left Wall: Warm Painted Plaster + Hanging Sachets & Jars */
+/* Left Wall: Hanging Sachets & Jars */
 .wall-left {
   background:
     radial-gradient(circle at 20% 15%, rgba(255, 248, 226, 0.35), transparent 60%),
@@ -147,6 +147,10 @@ body {
   z-index: 3;
 }
 
+.sachet-pack.needed-hint {
+  box-shadow: 0 0 0 2px #ffe373, 0 2.5px 0 #22170e;
+}
+
 .sachet-pack svg {
   width: 30px;
   height: 30px;
@@ -165,7 +169,7 @@ body {
   white-space: nowrap;
 }
 
-/* Glass Snack Jars on Left Shelf */
+/* Glass Snack Jars */
 .jar-counter {
   display: flex;
   flex-direction: column;
@@ -339,19 +343,43 @@ body {
 
 .speech-callout {
   position: absolute;
-  top: 10px;
+  top: 9px;
   left: 50%;
   transform: translateX(-50%);
   background: linear-gradient(180deg, #ffffff 0%, #fff7e4 100%);
   border: 2.5px solid #22170e;
   border-radius: 13px;
-  padding: 6px 13px;
-  font-size: 0.78rem;
+  padding: 5px 11px;
+  font-size: 0.75rem;
   font-weight: 800;
-  max-width: 92%;
+  width: 92%;
   text-align: center;
   z-index: 6;
   box-shadow: 0 3px 0 #22170e;
+}
+
+.order-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.order-pill {
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1.5px solid #22170e;
+  background: #ffe89e;
+  color: #22170e;
+}
+
+.order-pill.done {
+  background: #b9f6ca;
+  text-decoration: line-through;
+  opacity: 0.85;
 }
 
 .mesh-overlay {

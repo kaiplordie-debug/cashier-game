@@ -1,4 +1,4 @@
-// Detailed Shaded SVG Storefront Items (Sachets, Glass Jars, Noodles, Sardines & Bottles)
+// Detailed Shaded SVG Storefront Items
 const STORE_ITEMS = {
   shampoo: {
     id: "shampoo",
@@ -20,7 +20,6 @@ const STORE_ITEMS = {
         <path d="M21 22 C21 17, 43 17, 43 22 L41 45 C41 48, 23 48, 23 45 Z" fill="#fff8fb" stroke="#22170e" stroke-width="1.6"/>
         <circle cx="32" cy="31" r="6" fill="#f06292"/>
         <path d="M28 31 C28 28, 36 28, 36 31" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <path d="M17 12 C26 10, 38 10, 47 12" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>`
   },
   conditioner: {
@@ -42,7 +41,6 @@ const STORE_ITEMS = {
         <path d="M16 14 L48 14" stroke="#1b5e20" stroke-width="2" stroke-dasharray="3 2"/>
         <rect x="21" y="20" width="22" height="25" rx="4" fill="#f4fbf4" stroke="#22170e" stroke-width="1.6"/>
         <path d="M25 33 Q32 24 39 33 Q32 42 25 33 Z" fill="#66bb6a" stroke="#2e7d32" stroke-width="1.2"/>
-        <path d="M17 12 C26 10, 38 10, 47 12" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>`
   },
   coffee3in1: {
@@ -64,7 +62,6 @@ const STORE_ITEMS = {
         <path d="M16 14 L48 14" stroke="#3e2723" stroke-width="2" stroke-dasharray="3 2"/>
         <circle cx="32" cy="30" r="10" fill="#fff8e1" stroke="#22170e" stroke-width="1.8"/>
         <path d="M27 31 C27 37, 37 37, 37 31 Z" fill="#6d4c41"/>
-        <path d="M29 22 Q27 19 29 17 M35 22 Q37 19 35 17" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
       </svg>`
   },
   choco: {
@@ -86,10 +83,8 @@ const STORE_ITEMS = {
         <path d="M16 14 L48 14" stroke="#1b5e20" stroke-width="2" stroke-dasharray="3 2"/>
         <rect x="20" y="21" width="24" height="23" rx="4" fill="#fffdf7" stroke="#22170e" stroke-width="1.6"/>
         <circle cx="32" cy="32" r="7" fill="#5d4037"/>
-        <circle cx="30" cy="30" r="2" fill="#a1887f"/>
       </svg>`
   },
-
   chichirya: {
     id: "chichirya",
     name: "Chichirya",
@@ -103,14 +98,9 @@ const STORE_ITEMS = {
             <stop offset="65%" stop-color="#ffb300"/>
             <stop offset="100%" stop-color="#e65100"/>
           </linearGradient>
-          <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
-            <stop offset="50%" stop-color="rgba(227,242,253,0.35)"/>
-            <stop offset="100%" stop-color="rgba(255,255,255,0.5)"/>
-          </linearGradient>
         </defs>
         <rect x="16" y="7" width="32" height="8" rx="2.5" fill="#e53935" stroke="#22170e" stroke-width="2.2"/>
-        <rect x="12" y="15" width="40" height="42" rx="8" fill="url(#gGlass)" stroke="#22170e" stroke-width="2.4"/>
+        <rect x="12" y="15" width="40" height="42" rx="8" fill="rgba(227,242,253,0.45)" stroke="#22170e" stroke-width="2.4"/>
         <path d="M16 34 L24 25 L32 35 L40 25 L48 35 L48 53 L16 53 Z" fill="url(#gJar1)" stroke="#22170e" stroke-width="1.6"/>
         <path d="M18 19 L18 51" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" stroke-linecap="round"/>
       </svg>`
@@ -146,7 +136,6 @@ const STORE_ITEMS = {
         <path d="M18 19 L18 51" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" stroke-linecap="round"/>
       </svg>`
   },
-
   canton: {
     id: "canton",
     name: "Pancit Canton",
@@ -206,7 +195,6 @@ const STORE_ITEMS = {
         <path d="M21 32 Q32 23 43 32" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
       </svg>`
   },
-
   sardines: {
     id: "sardines",
     name: "Sardines",
@@ -224,7 +212,6 @@ const STORE_ITEMS = {
         <rect x="13" y="15" width="38" height="34" rx="4" fill="url(#gSard)" stroke="#22170e" stroke-width="2.5"/>
         <rect x="18" y="22" width="28" height="20" rx="2.5" fill="#fff8e1" stroke="#22170e" stroke-width="1.6"/>
         <ellipse cx="32" cy="32" rx="9" ry="4.5" fill="#ef5350" stroke="#b71c1c" stroke-width="1.2"/>
-        <path d="M14 18 L50 18" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
       </svg>`
   },
   corned: {
@@ -244,10 +231,8 @@ const STORE_ITEMS = {
         <rect x="13" y="14" width="38" height="36" rx="4" fill="url(#gCorn)" stroke="#22170e" stroke-width="2.5"/>
         <rect x="17" y="22" width="30" height="20" rx="2.5" fill="#fffde7" stroke="#22170e" stroke-width="1.6"/>
         <circle cx="32" cy="32" r="5.5" fill="#e65100"/>
-        <path d="M14 17 L50 17" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
       </svg>`
   },
-
   soda: {
     id: "soda",
     name: "Softdrink",
@@ -266,7 +251,6 @@ const STORE_ITEMS = {
         <path d="M27 13 L37 13 L42 24 L42 54 C42 56, 40 57, 38 57 L26 57 C24 57, 22 56, 22 54 L22 24 Z"
               fill="url(#gSoda)" stroke="#22170e" stroke-width="2.4"/>
         <rect x="23" y="28" width="18" height="14" fill="#fff8e7" stroke="#22170e" stroke-width="1.3"/>
-        <path d="M26 24 L26 53" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
       </svg>`
   }
 };
@@ -283,7 +267,8 @@ const PESO_BILLS = [20, 50, 100, 200, 500, 1000];
 let totalSales = 0;
 let sukisServed = 0;
 let activeSuki = null;
-let wantedItems = [];
+let initialOrder = [];
+let remainingOrder = [];
 let givenItems = [];
 let subtotal = 0;
 let paidAmount = 0;
@@ -311,6 +296,12 @@ function fmtPeso(amount) {
   return `₱${amount.toFixed(2)}`;
 }
 
+function attachItemClick(el, item) {
+  el.dataset.itemId = item.id;
+  el.title = `${item.name} — Tap to give (₱${item.price})`;
+  el.addEventListener("click", () => selectStoreItem(item));
+}
+
 function buildStorefrontShelves() {
   const sachetBoard = document.getElementById("sachetBoard");
   const sachetIds = ["shampoo", "conditioner", "coffee3in1", "choco"];
@@ -322,11 +313,11 @@ function buildStorefrontShelves() {
     col.className = "sachet-strip";
     for (let i = 0; i < 3; i++) {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "sachet-pack";
       btn.style.background = item.bg;
-      btn.title = `${item.name} (₱${item.price})`;
       btn.innerHTML = `${item.svg}<span class="sachet-lbl">₱${item.price}</span>`;
-      btn.onclick = () => selectStoreItem(item);
+      attachItemClick(btn, item);
       col.appendChild(btn);
     }
     sachetBoard.appendChild(col);
@@ -338,10 +329,10 @@ function buildStorefrontShelves() {
   jarIds.forEach(id => {
     const item = STORE_ITEMS[id];
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "jar-btn";
-    btn.title = `${item.name} (₱${item.price})`;
     btn.innerHTML = `${item.svg}<span class="jar-tag">${item.name}</span>`;
-    btn.onclick = () => selectStoreItem(item);
+    attachItemClick(btn, item);
     jarRow.appendChild(btn);
   });
 
@@ -351,10 +342,10 @@ function buildStorefrontShelves() {
   topIds.forEach(id => {
     const item = STORE_ITEMS[id];
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "shelf-item-btn";
-    btn.title = `${item.name} (₱${item.price})`;
     btn.innerHTML = `${item.svg}<span class="shelf-mini-tag">₱${item.price}</span>`;
-    btn.onclick = () => selectStoreItem(item);
+    attachItemClick(btn, item);
     topRack.appendChild(btn);
   });
 
@@ -364,10 +355,10 @@ function buildStorefrontShelves() {
   canIds.forEach(id => {
     const item = STORE_ITEMS[id];
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "shelf-item-btn";
-    btn.title = `${item.name} (₱${item.price})`;
     btn.innerHTML = `${item.svg}<span class="shelf-mini-tag">₱${item.price}</span>`;
-    btn.onclick = () => selectStoreItem(item);
+    attachItemClick(btn, item);
     cannedWall.appendChild(btn);
   });
 
@@ -376,10 +367,10 @@ function buildStorefrontShelves() {
   crateWall.innerHTML = "";
   for (let i = 0; i < 4; i++) {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "shelf-item-btn";
-    btn.title = `${sodaItem.name} (₱${sodaItem.price})`;
     btn.innerHTML = `${sodaItem.svg}<span class="shelf-mini-tag">₱${sodaItem.price}</span>`;
-    btn.onclick = () => selectStoreItem(sodaItem);
+    attachItemClick(btn, sodaItem);
     crateWall.appendChild(btn);
   }
 }
@@ -387,8 +378,7 @@ function buildStorefrontShelves() {
 function buildSukiSVG(suki) {
   const towel = suki.towel
     ? `<path d="M74 96 C90 97, 96 115, 88 130 C80 130, 74 115, 72 99 Z"
-             fill="#f8f9fa" stroke="#22170e" stroke-width="2.6"/>
-       <path d="M78 103 L84 123" stroke="#cfd8dc" stroke-width="2" stroke-linecap="round"/>`
+             fill="#f8f9fa" stroke="#22170e" stroke-width="2.6"/>`
     : "";
 
   return `
@@ -424,7 +414,26 @@ function buildSukiSVG(suki) {
     </svg>`;
 }
 
-function formatOrderPrompt(items) {
+function renderOrderPills() {
+  const pillsEl = document.getElementById("orderPills");
+  pillsEl.innerHTML = "";
+
+  const remCounts = {};
+  remainingOrder.forEach(item => {
+    remCounts[item.id] = (remCounts[item.id] || 0) + 1;
+  });
+
+  initialOrder.forEach(item => {
+    const pill = document.createElement("span");
+    const isDone = !(remCounts[item.id] > 0);
+    if (!isDone) remCounts[item.id]--;
+    pill.className = isDone ? "order-pill done" : "order-pill";
+    pill.textContent = isDone ? `✓ ${item.name}` : `${item.name} (₱${item.price})`;
+    pillsEl.appendChild(pill);
+  });
+}
+
+function formatOrderSentence(items) {
   const names = items.map(i => i.askLabel);
   if (names.length === 1) return `Can I buy ${names[0]}?`;
   if (names.length === 2) return `Can I buy ${names[0]} and ${names[1]}?`;
@@ -434,7 +443,8 @@ function formatOrderPrompt(items) {
 
 function nextCustomer() {
   phase = "WALKING";
-  wantedItems = [];
+  initialOrder = [];
+  remainingOrder = [];
   givenItems = [];
   subtotal = 0;
   paidAmount = 0;
@@ -442,6 +452,7 @@ function nextCustomer() {
   selectedSukli = [];
 
   document.getElementById("counterTray").innerHTML = "";
+  document.getElementById("orderPills").innerHTML = "";
   document.getElementById("posSubtotal").textContent = "₱0.00";
   document.getElementById("posPaid").textContent = "₱0.00";
   document.getElementById("posSukliDue").textContent = "₱0.00";
@@ -450,11 +461,12 @@ function nextCustomer() {
   setMessage("");
 
   activeSuki = SUKIS[Math.floor(Math.random() * SUKIS.length)];
-  const allCatalog = Object.values(STORE_ITEMS);
-  const count = Math.floor(Math.random() * 2) + 1;
-  for (let i = 0; i < count; i++) {
-    wantedItems.push(allCatalog[Math.floor(Math.random() * allCatalog.length)]);
+  const catalogList = Object.values(STORE_ITEMS);
+  const pickCount = Math.random() < 0.55 ? 1 : 2;
+  for (let i = 0; i < pickCount; i++) {
+    initialOrder.push(catalogList[Math.floor(Math.random() * catalogList.length)]);
   }
+  remainingOrder = [...initialOrder];
 
   const sprite = document.getElementById("sukiSprite");
   sprite.className = "suki-sprite";
@@ -467,27 +479,33 @@ function nextCustomer() {
     sprite.classList.remove("walk-in");
     sprite.classList.add("idle");
     phase = "ORDERING";
-    setSpeech(`${formatOrderPrompt(wantedItems)} (Tap item on shelf/jar)`);
+    setSpeech(`${formatOrderSentence(remainingOrder)} — Tap the item on the store!`);
+    renderOrderPills();
     document.getElementById("crtItems").textContent = "";
   }, 920);
 }
 
 function selectStoreItem(item) {
   if (phase !== "ORDERING") {
-    setMessage("Hintayin muna ang suki o ibigay muna ang sukli!");
+    setMessage(
+      phase === "SUKLI"
+        ? "Kumpleto na ang items! Piliin ang sukli sa cash drawer."
+        : "Hintayin munang makarating ang suki!"
+    );
     shakeFrame();
     return;
   }
 
-  const neededIndex = wantedItems.findIndex(w => w.id === item.id);
-  if (neededIndex === -1) {
+  const idx = remainingOrder.findIndex(req => req.id === item.id);
+  if (idx === -1) {
     playBeep(190, 0.16, "sawtooth", 0.07);
-    setMessage(`Hindi ${item.name} ang hinihingi ni ${activeSuki.name}!`);
+    setMessage(`Hindi ${item.name} ang hinihingi! Piliin ang tama.`);
     shakeFrame();
     return;
   }
 
-  wantedItems.splice(neededIndex, 1);
+  // Give item: mark done, auto-add to POS subtotal, place on counter & into supot
+  remainingOrder.splice(idx, 1);
   givenItems.push(item);
   subtotal += item.price;
 
@@ -514,7 +532,9 @@ function selectStoreItem(item) {
   log.scrollTop = log.scrollHeight;
   document.getElementById("posSubtotal").textContent = fmtPeso(subtotal);
 
-  if (wantedItems.length === 0) {
+  renderOrderPills();
+
+  if (remainingOrder.length === 0) {
     phase = "SUKLI";
     paidAmount = PESO_BILLS.find(b => b >= subtotal) || 1000;
     sukliDue = paidAmount - subtotal;
@@ -527,16 +547,16 @@ function selectStoreItem(item) {
     } else {
       setSpeech(`Nakuha ko na! Eto ₱${paidAmount}—sukli ko po ${fmtPeso(sukliDue)}.`);
     }
-    setMessage("Kumpleto na ang items! Piliin ang sukli sa cash drawer.");
+    setMessage("Naibigay na ang items! Piliin ang sukli sa cash drawer.");
   } else {
-    setSpeech(`Salamat! Next: ${formatOrderPrompt(wantedItems)}`);
+    setSpeech(`Nice! Next: ${formatOrderSentence(remainingOrder)}`);
     setMessage("");
   }
 }
 
 function pickSukli(value, kind) {
   if (phase !== "SUKLI") {
-    setMessage("Ibigay muna ang hinihinging item ng suki!");
+    setMessage("Piliin at i-tap muna ang hinihinging item ng suki!");
     shakeFrame();
     return;
   }
