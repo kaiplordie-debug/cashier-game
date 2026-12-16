@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Cashier Test</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f3efe6;
+      color: #2b2623;
+      padding: 16px;
+    }
+
+    .game-container {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 3px solid #2b2623;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 6px 6px 0 #2b2623;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #d6cfc2;
+    }
+
+    .customer-stage {
+      background: #faf6ee;
+      border: 2px solid #2b2623;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .customer-stage.entering {
+      animation: popIn 0.3s ease forwards;
+    }
+
+    .customer-avatar {
+      font-size: 3.2rem;
+      display: inline-block;
+      animation: idleBob 1.8s ease-in-out infinite;
+    }
+
+    .order-bubble {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      border: 2px solid #2b2623;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .tray {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    .item-btn {
+      background: #fff7e6;
+      border: 2px solid #2b2623;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .item-btn:hover:not(:disabled) {
+      background: #ffe8b3;
+      transform: translateY(-2px);
+    }
+
+    .item-btn.scanned {
+      background: #d8f5d0;
+      border-color: #2e7d32;
+      animation: hop 0.25s ease;
+      cursor: default;
+    }
+
+    .register-box {
+      background: #2b2623;
+      color: #7dff8a;
+      font-family: monospace;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .register-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+      font-size: 1rem;
+    }
+
+    .cash-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cash-btn, .action-btn {
+      border: 2px solid #2b2623;
+      border-radius: 8px;
+      padding: 10px 6px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e9eef5;
+    }
+
+    .cash-btn:active, .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+
+    .clear-btn {
+      background: #ffd6d6;
+    }
+
+    .submit-btn {
+      background: #a3f7bf;
+    }
+
+    .feedback {
+      text-align: center;
+      font-weight: 700;
+      min-height: 24px;
+      margin-top: 12px;
+    }
+
+    .shake {
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes hop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container" id="gameBox">
+    <div class="top-bar">
+      <span>MINI MART POS</span>
+      <span>Served: <span id="score">0</span></span>
+    </div>
+
+    <div class="customer-stage" id="customerStage">
+      <div class="customer-avatar" id="avatar">🧑</div>
+      <div class="order-bubble" id="speech">Click every item on the counter to scan!</div>
+      <div class="tray" id="itemTray"></div>
+    </div>
+
+    <div class="register-box">
+      <div class="register-row"><span>TOTAL DUE:</span><span id="totalDue">$0</span></div>
+      <div class="register-row"><span>CASH GIVEN:</span><span id="cashGiven">$0</span></div>
+      <div class="register-row"><span>YOUR CHANGE:</span><span id="changeGiven">$0</span></div>
+    </div>
+
+    <div class="cash-buttons">
+      <button class="cash-btn" onclick="addChange(1)">+$1</button>
+      <button class="cash-btn" onclick="addChange(5)">+$5</button>
+      <button class="cash-btn" onclick="addChange(10)">+$10</button>
+      <button class="cash-btn" onclick="addChange(20)">+$20</button>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn clear-btn" onclick="clearChange()">Clear</button>
+      <button class="action-btn submit-btn" onclick="completeOrder()">Give Change</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <script>
+    const AVATARS = ["🧑", "👩", "🧔", "👵", "🧑‍🎓", "👩‍💼"];
+    const CATALOG = [
+      { name: "Apple", icon: "🍎", price: 2 },
+      { name: "Milk", icon: "🥛", price: 4 },
+      { name: "Bread", icon: "🍞", price: 3 },
+      { name: "Coffee", icon: "☕", price: 5 },
+      { name: "Bento", icon: "🍱", price: 9 },
+      { name: "Soda", icon: "🥤", price: 2 }
+    ];
+    const BILLS = [10, 20, 50];
+
+    let score = 0;
+    let currentItems = [];
+    let scannedCount = 0;
+    let totalDue = 0;
+    let cashGiven = 0;
+    let changeGiven = 0;
+
+    function newCustomer() {
+      scannedCount = 0;
+      totalDue = 0;
+      changeGiven = 0;
+      currentItems = [];
+
+      const stage = document.getElementById("customerStage");
+      stage.classList.remove("entering");
+      void stage.offsetWidth;
+      stage.classList.add("entering");
+
+      document.getElementById("avatar").textContent =
+        AVATARS[Math.floor(Math.random() * AVATARS.length)];
+      document.getElementById("feedback").textContent = "";
+
+      const count = Math.floor(Math.random() * 3) + 2;
+      const tray = document.getElementById("itemTray");
+      tray.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const item = CATALOG[Math.floor(Math.random() * CATALOG.length)];
+        currentItems.push(item);
+
+        const btn = document.createElement("button");
+        btn.className = "item-btn";
+        btn.textContent = `${item.icon} ${item.name} ($${item.price})`;
+        btn.onclick = () => scanItem(btn, item.price);
+        tray.appendChild(btn);
+      }
+
+      const rawSum = currentItems.reduce((sum, item) => sum + item.price, 0);
+      cashGiven = BILLS.find(bill => bill >= rawSum) || 50;
+
+      document.getElementById("speech").textContent =
+        `Hi! Here's $${cashGiven}. Please scan my items!`;
+      updateScreen();
+    }
+
+    function scanItem(btn, price) {
+      if (btn.classList.contains("scanned")) return;
+      btn.classList.add("scanned");
+      btn.disabled = true;
+      scannedCount++;
+      totalDue += price;
+      updateScreen();
+
+      if (scannedCount === currentItems.length) {
+        document.getElementById("speech").textContent =
+          `All scanned! My change should be $${cashGiven - totalDue}.`;
+      }
+    }
+
+    function addChange(amount) {
+      changeGiven += amount;
+      updateScreen();
+    }
+
+    function clearChange() {
+      changeGiven = 0;
+      updateScreen();
+    }
+
+    function updateScreen() {
+      document.getElementById("totalDue").textContent = `$${totalDue}`;
+      document.getElementById("cashGiven").textContent = `$${cashGiven}`;
+      document.getElementById("changeGiven").textContent = `$${changeGiven}`;
+    }
+
+    function completeOrder() {
+      const feedback = document.getElementById("feedback");
+      const gameBox = document.getElementById("gameBox");
+
+      if (scannedCount < currentItems.length) {
+        feedback.style.color = "#c62828";
+        feedback.textContent = "Scan all items first!";
+        triggerShake(gameBox);
+        return;
+      }
+
+      const expectedChange = cashGiven - totalDue;
+      if (changeGiven === expectedChange) {
+        score++;
+        document.getElementById("score").textContent = score;
+        feedback.style.color = "#2e7d32";
+        feedback.textContent = "Exact change! Next customer...";
+        setTimeout(newCustomer, 750);
+      } else {
+        feedback.style.color = "#c62828";
+        feedback.textContent =
+          changeGiven < expectedChange ? "Too little change!" : "Too much change!";
+        triggerShake(gameBox);
+      }
+    }
+
+    function triggerShake(el) {
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    newCustomer();
+  </script>
+</body>
+</html>
