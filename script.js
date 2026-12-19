@@ -5,21 +5,37 @@ const STORE_ITEMS = {
     name: "Shampoo",
     askLabel: "shampoo",
     price: 8,
-    bg: "#f48fb1",
+    bg: "#ec3f8f",
     svg: `
-      <svg viewBox="0 0 64 64">
+      <svg viewBox="0 0 80 56">
         <defs>
-          <linearGradient id="gShampoo" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffc1e3"/>
-            <stop offset="55%" stop-color="#ec407a"/>
-            <stop offset="100%" stop-color="#ad1457"/>
+          <linearGradient id="palPink" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f65da4"/>
+            <stop offset="100%" stop-color="#c91f6e"/>
+          </linearGradient>
+          <linearGradient id="palGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#196b47"/>
+            <stop offset="100%" stop-color="#0d4a30"/>
           </linearGradient>
         </defs>
-        <rect x="13" y="8" width="38" height="48" rx="6" fill="url(#gShampoo)" stroke="#22170e" stroke-width="2.5"/>
-        <path d="M16 14 L48 14" stroke="#880e4f" stroke-width="2" stroke-dasharray="3 2"/>
-        <path d="M21 22 C21 17, 43 17, 43 22 L41 45 C41 48, 23 48, 23 45 Z" fill="#fff8fb" stroke="#22170e" stroke-width="1.6"/>
-        <circle cx="32" cy="31" r="6" fill="#f06292"/>
-        <path d="M28 31 C28 28, 36 28, 36 31" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <rect x="2" y="4" width="54" height="48" rx="3" fill="url(#palPink)" stroke="#22170e" stroke-width="2"/>
+        <rect x="56" y="4" width="22" height="48" rx="3" fill="#ffe600" stroke="#22170e" stroke-width="2"/>
+        <text x="67" y="21" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1b5e20">50%</text>
+        <text x="67" y="30" text-anchor="middle" font-size="5" font-weight="900" fill="#1b5e20">MORE</text>
+        <circle cx="67" cy="40" r="6" fill="#2e7d32"/>
+        <text x="67" y="42" text-anchor="middle" font-size="4.2" font-weight="900" fill="#fff">PP</text>
+        <rect x="20" y="10" width="32" height="10" rx="2" fill="url(#palGreen)"/>
+        <text x="36" y="17.5" text-anchor="middle" font-size="5.5" font-weight="900" fill="#ffffff">PALMOLIVE</text>
+        <rect x="20" y="20" width="32" height="5" fill="#9ccc65"/>
+        <text x="36" y="24" text-anchor="middle" font-size="3.6" font-weight="900" fill="#1b5e20">NATURALS</text>
+        <rect x="20" y="27" width="32" height="8" rx="1.5" fill="#5b1236"/>
+        <text x="36" y="31.5" text-anchor="middle" font-size="3.1" font-weight="900" fill="#ffffff">INTENSIVE</text>
+        <text x="36" y="34.2" text-anchor="middle" font-size="2.7" font-weight="700" fill="#f8bbd0">MOISTURE</text>
+        <path d="M5 33 C4 23, 12 19, 17 24 C20 30, 17 42, 10 42 C6 42, 5 38, 5 33 Z"
+              fill="#6d4c41" stroke="#3e2723" stroke-width="1.2"/>
+        <ellipse cx="11.5" cy="32" rx="4.5" ry="6.5" fill="#f5f5f5"/>
+        <path d="M11.5 28 C9 33, 13 38, 12 43" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <text x="45" y="47" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffe6f0">15mL</text>
       </svg>`
   },
   conditioner: {
